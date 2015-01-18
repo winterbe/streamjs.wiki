@@ -1,4 +1,4 @@
-# API Doc
+# API Documentation
 
 ## Constructors
 
@@ -57,6 +57,12 @@ E.g. `map('a.b.c')` is equivalent to `map(function(obj) { return obj.a.b.c; })`.
 ##### flatMap(mappingFn)
 
 Applies the given mapping function to each element of the stream and flattens the results by replacing each element with the contents of the element in case of collections, then returns the stream.
+
+##### flatMap(path)
+
+Maps each element of the stream by resolving the given string `path` and flattens the results by replacing each elemet with the contents of the element in case of collections, then returns the stream.
+
+E.g. `flatMap('a.b.c')` is equivalent to `flatMap(function(obj) { return obj.a.b.c; })`.
 
 ##### sorted()
 
@@ -193,7 +199,22 @@ Alias: `partitionBy`
 Joins all elements of the stream into a string, using the following non-required options: `options.delimiter`, `options.prefix`, `options.suffix`.
 
 Alias: `join`
- 
+
+##### iterator()
+
+Returns a `StreamIterator` to traverse upon the elements described by this stream. StreamIterator defines a single method `next`, returning an object holding the next `value` and a boolean flag `done` indicating if the iterator has been finished.
+
+```js
+var iterator = stream.iterator(), result;
+while (true) {
+   result = iterator.next();
+   console.log(result.value);
+   if (result.done) {
+      break;
+   }
+}
+```
+
 ## Stream.Optional
 
 Wraps a single value which may be `null` or `undefined`.
